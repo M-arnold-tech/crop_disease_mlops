@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c2d">
+  <title>Fieldnote | Plant health intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Fieldnote home">
+      <span class="brand-mark">F</span>
+      <span>fieldnote<span class="brand-dot">.</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#predict">Predict</a>
+      <a href="#insights">Insights</a>
+      <a href="#retrain">Retrain</a>
+    </nav>
+    <div class="system-state"><span class="status-dot" id="health-dot"></span><span id="health-label">Checking model</span></div>
+  </header>
+
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <p class="eyebrow">PLANT HEALTH · MODEL CONSOLE</p>
+        <h1>A clearer picture<br>of plant health.</h1>
+        <p class="hero-text">Classify a leaf, explore what the dataset reveals, and keep the model learning from new labeled examples.</p>
+        <a class="text-link" href="#predict">Make a prediction <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="leaf-shape"><span></span></div>
+        <div class="art-note"><span class="note-icon">✳</span><span>Observe<br><b>with confidence</b></span></div>
+        <span class="art-caption">FIELD OBSERVATION NO. 01</span>
+      </div>
+    </section>
+
+    <section class="summary-row" aria-label="Model summary">
+      <article class="summary-card"><span class="summary-label">MODEL STATUS</span><strong id="summary-status">Checking</strong><span class="summary-foot">Saved classifier ready for inference</span></article>
+      <article class="summary-card"><span class="summary-label">SUPPORTED CLASSES</span><strong id="class-total">—</strong><span class="summary-foot">Crop and condition combinations</span></article>
+      <article class="summary-card"><span class="summary-label">TRAINING IMAGES</span><strong id="image-total">—</strong><span class="summary-foot">Images found in data/train</span></article>
+      <article class="summary-card"><span class="summary-label">NEW EXAMPLES</span><strong id="pending-total">0</strong><span class="summary-foot">Labeled images waiting to learn</span></article>
+    </section>
+
+    <section class="section-grid" id="predict">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / IMAGE CLASSIFICATION</p><h2>Read a leaf</h2></div>
+        <p>Upload one clear leaf image. The model returns its most likely crop condition and confidence.</p>
+      </div>
+      <div class="prediction-layout">
+        <div class="panel upload-panel">
+          <label class="drop-zone" for="prediction-file" id="prediction-drop">
+            <input id="prediction-file" type="file" accept=".jpg,.jpeg,.png,.bmp,image/*">
+            <span class="upload-symbol">↑</span>
+            <strong>Choose a leaf image</strong>
+            <span>JPG, PNG or BMP · up to 12 MB</span>
+            <span class="file-name" id="prediction-filename">No image selected</span>
+          </label>
+          <button class="button button-primary full-button" id="predict-button" type="button" disabled>Analyze image <span>→</span></button>
+          <p class="form-message" id="prediction-message" role="status"></p>
+        </div>
+        <div class="panel result-panel" id="prediction-result">
+          <div class="empty-result"><span class="result-spark">✳</span><strong>Your result will appear here</strong><span>Predictions are guidance, not a substitute for expert diagnosis.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="insights-section" id="insights">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / DATA EXPLORER</p><h2>What the data shows</h2></div>
+        <p>Dataset cards summarize saved labeled examples; they do not change when a single leaf is predicted.</p>
+      </div>
+      <p class="data-source-note" id="insights-source">Loading labeled image source…</p>
+      <article class="panel latest-prediction" aria-live="polite">
+        <div class="latest-prediction-heading">
+          <div><span class="chart-kicker">LATEST IMAGE ANALYSIS</span><h3>Most recent prediction</h3></div>
+          <span class="latest-prediction-time" id="latest-prediction-time">No image analyzed yet</span>
+        </div>
+        <div class="latest-prediction-grid">
+          <div><span>Predicted crop</span><strong id="latest-crop">—</strong></div>
+          <div><span>Predicted condition</span><strong id="latest-condition">—</strong></div>
+          <div><span>Model status</span><strong id="latest-health">Waiting for image</strong></div>
+          <div><span>Model score</span><strong id="latest-confidence">—</strong></div>
+        </div>
+        <p class="latest-prediction-note" id="latest-prediction-note">Analyze an image to see its crop and condition here. The dataset charts below remain a separate summary of saved labeled data.</p>
+      </article>
+      <div class="insight-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><span class="chart-kicker">FEATURE 01</span><h3>Crop representation</h3></div><span class="chart-unit">labeled images</span></div>
+          <p class="chart-story" id="crop-story">Loading crop distribution…</p>
+          <div id="crop-chart" class="bar-chart" aria-label="Training image counts by crop"></div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><span class="chart-kicker">FEATURE 02</span><h3>Plant condition</h3></div><span class="chart-unit">labeled images</span></div>
+          <p class="chart-story" id="condition-story">The class name separates the crop from its condition; counts reveal which labels have the most examples.</p>
+          <div id="condition-chart" class="bar-chart" aria-label="Training image counts by condition"></div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><span class="chart-kicker">FEATURE 03</span><h3>Healthy vs diseased</h3></div><span class="chart-unit">labeled images</span></div>
+          <p class="chart-story" id="health-story">Comparing healthy and diseased labels shows how much reference data is available for each group.</p>
+          <div id="health-chart" class="bar-chart" aria-label="Training image counts by health status"></div>
+        </article>
+        <article class="panel experiment-panel">
+          <div class="panel-heading"><div><span class="chart-kicker">MODEL EVALUATION</span><h3>Model experiments</h3></div><span class="chart-unit">held-out test</span></div>
+          <p class="chart-story">The recorded experiments compare generalization, not training-set fit. Higher F1 balances precision and recall.</p>
+          <div id="experiment-chart" class="experiment-chart"></div>
+          <p class="small-note">Metrics are from the project experiment_results.csv.</p>
+        </article>
+      </div>
+      <p class="insight-footnote">Visual cues such as leaf color, lesion patterns, and texture are contained in the images; this interface visualizes dataset labels and recorded evaluation metrics, not per-pixel explanations.</p>
+    </section>
+
+    <section class="retrain-section" id="retrain">
+      <div class="retrain-intro">
+        <p class="eyebrow">03 / CONTINUOUS LEARNING</p>
+        <h2>Teach the model<br>what’s changed.</h2>
+        <p>Add correctly labeled images in class folders, then start a fine-tuning run. Uploaded examples are validated, cleaned, and archived by the existing retraining pipeline.</p>
+        <div class="retrain-status"><span class="status-dot" id="retrain-dot"></span><span id="retrain-status-text">Checking retraining status…</span></div>
+      </div>
+      <div class="panel retrain-panel">
+        <label class="folder-picker" for="training-files">
+          <input id="training-files" type="file" accept=".jpg,.jpeg,.png,.bmp,image/*" webkitdirectory directory multiple>
+          <span class="folder-icon">＋</span>
+          <span><strong>Select labeled image folders</strong><small>Choose a folder containing class-name folders</small></span>
+          <span class="picker-arrow">→</span>
+        </label>
+        <div class="upload-preview" id="training-preview">No training images selected</div>
+        <label class="epoch-control" for="epochs">Fine-tuning epochs <span><input id="epochs" type="number" min="1" max="20" value="3"></span></label>
+        <button class="button button-dark full-button" id="upload-button" type="button" disabled>Upload labeled images</button>
+        <button class="button button-outline full-button" id="retrain-button" type="button" disabled>Start retraining <span>→</span></button>
+        <p class="form-message" id="retrain-message" role="status"></p>
+        <p class="small-note">Folder names must exactly match a model class, for example <code>Tomato___Early_blight</code>. Max 200 images · 12 MB each.</p>
+      </div>
+    </section>
+  </main>
+  <footer><span>FIELDNOTE <b>·</b> PLANT DISEASE CLASSIFIER</span><a href="/docs" target="_blank" rel="noreferrer">API documentation ↗</a></footer>
+</body>
+</html>
