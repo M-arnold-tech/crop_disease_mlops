@@ -5,7 +5,7 @@ An image-classification MLOps project for recognizing plant crops and leaf disea
 ## Submission links
 
 - **GitHub repository:** https://github.com/M-arnold-tech/crop_disease_mlops
-- **Demo video (YouTube):** _Add the recording link here. Demonstrate prediction and upload/retraining._
+- **Demo video (YouTube):** [Demo video](https://youtu.be/f14qZVIT9lU)
 - **Deployed application:** http://51.20.35.18:8000/
 - **API documentation:** `<application-url>/docs` (locally: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs))
 
