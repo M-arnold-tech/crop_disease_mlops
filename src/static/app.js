@@ -189,7 +189,7 @@ async function refreshRetraining() {
     if (status.last_retrain && !running) text += ` · last run ${new Date(status.last_retrain).toLocaleString()}`;
     byId("retrain-status-text").textContent = text;
     byId("upload-button").disabled = running || selectedTrainingFiles.length === 0;
-    byId("retrain-button").disabled = running || uploadedCount === 0 || status.pending_images === 0;
+    byId("retrain-button").disabled = running || status.pending_images === 0;
     byId("training-files").disabled = running;
     byId("epochs").disabled = running;
     if (running) message(byId("retrain-message"), "Retraining is in progress. This page will refresh its status automatically.");
@@ -311,7 +311,12 @@ byId("training-files").addEventListener("change", (event) => {
     : "No supported images found. Select a folder containing labeled class folders.";
   byId("upload-button").disabled = selectedTrainingFiles.length === 0;
   byId("retrain-button").disabled = true;
-  message(byId("retrain-message"), "");
+  message(
+    byId("retrain-message"),
+    selectedTrainingFiles.length
+      ? "Folder selected. Click “Upload labeled images” first; retraining unlocks after the upload succeeds."
+      : "",
+  );
 });
 
 byId("upload-button").addEventListener("click", async () => {
